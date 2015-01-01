@@ -30,7 +30,7 @@ The improved setup tutorial also required one additional permission:
   permission since that pattern is more suitable. Infobars are not stable as
   of yet.
 
-#### “Why was this `tabs` permission added? It worked fine before!”
+##### “Why was this `tabs` permission added? It worked fine before.”
 
 Hindsight is 20/20. Version 1.0.0 should have been a beta, since I made it for
 my own use and didn’t actually consider the needs of other people when
