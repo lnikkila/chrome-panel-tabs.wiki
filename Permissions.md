@@ -2,7 +2,35 @@ Version 1.1.0
 -------------
 
 **Version 1.1.0 introduced the first and hopefully the last major changes to
-the extension for the time being.**
+the permissions for the time being.**
+
+- Added: `tabs`
+
+  For accessing the currently active tab and getting a list of open panels for
+  the popup.
+
+- Added: `chrome://favicon`
+
+  For displaying the icons in the panel listing.
+
+  Somehow the `faviconUrl` attribute isn’t included in the panel windows’
+  tabs, which probably has something to do with panels being experimental.
+
+The improved setup tutorial also required one additional permission:
+
+- Added: `notifications`
+
+  Used only once for guiding the user on the chrome://flags page.
+
+  Notifications have one huge advantage over JavaScript alerts in that case:
+  they don’t have to be dismissed before interacting with the page. The user
+  can see how to continue the setup straight away.
+
+  In a future version this permission will be replaced with the `infobars`
+  permission since that pattern is more suitable. Infobars are not stable as
+  of yet.
+
+#### “Why was this `tabs` permission added? It worked fine before!”
 
 Hindsight is 20/20. Version 1.0.0 should have been a beta, since I made it for
 my own use and didn’t actually consider the needs of other people when
@@ -21,37 +49,9 @@ inject some sort of a button in the web page; it would be nasty and require
 the really scary “read and modify all your data on the websites you visit”
 permission.
 
-The only option I had was to add a popup to the extension button where I could
-put the UI. But since I’m now using a popup, I no longer have access to the
-current tab that I need for creating panels.
-
-So I had to add some additional permissions:
-
-- `tabs`
-
-  For accessing the currently active tab and getting a list of open panels for
-  the popup.
-
-- `chrome://favicon`
-
-  For displaying the icons in the panel listing.
-
-  Somehow the `faviconUrl` attribute isn’t included in the panel windows’
-  tabs, which probably has something to do with panels being experimental.
-
-The improved setup tutorial also required one additional permission:
-
-- `notifications`
-
-  Used only once for guiding the user on the chrome://flags page.
-
-  Notifications have one huge advantage over JavaScript alerts in that case:
-  they don’t have to be dismissed before interacting with the page. The user
-  can see how to continue the setup straight away.
-
-  In a future version this permission will be replaced with the `infobars`
-  permission since that pattern is more suitable. Infobars are not stable as
-  of yet.
+The only option I had was to add a popup where I could put the UI. But since
+I’m now using a popup, I don’t have access to the current tab from it. This is
+why the extension needs the `tabs` permission.
 
 Version 1.0.0
 -------------
