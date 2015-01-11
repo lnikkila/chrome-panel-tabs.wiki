@@ -1,8 +1,12 @@
-Version 1.1.0
+Version 1.4.0
 -------------
 
-**Version 1.1.0 introduced the first and hopefully the last major changes to
-the permissions for the time being.**
+- Added: `contextMenus`
+
+  For allowing users to control panels from the context menu.
+
+Version 1.1.0
+-------------
 
 - Added: `tabs`
 
